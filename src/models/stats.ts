@@ -1,0 +1,27 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type Stats = {
+  /** The average cycle time (in seconds) of completed stories in this Milestone. */
+  averageCycleTime?: number;
+  /** The average lead time (in seconds) of completed stories in this Milestone. */
+  averageLeadTime?: number;
+  /** The number of related documents to this Milestone. */
+  numRelatedDocuments: number;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const statsSchema: Schema<Stats> = s.object<Stats>(
+  {
+    averageCycleTime: s.optional(s.int()),
+    averageLeadTime: s.optional(s.int()),
+    numRelatedDocuments: s.int(),
+    _keysMap: {
+      averageCycleTime: "average_cycle_time",
+      averageLeadTime: "average_lead_time",
+      numRelatedDocuments: "num_related_documents",
+    },
+  },
+  { additionalProperties: s.json() },
+);
